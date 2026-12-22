@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SweaterTabs — Cozy Knit Home Page for Chrome</title>
+  <meta name="description" content="Cozy interactive ASCII knit winter sweaters for your Chrome and Dia New Tab page. Click to knit glistening charms, hover pines for snowfall, or weave your own word." />
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <style>
+    :root {
+      --page-bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #efece4;
+      --ink: #18212b;
+      --muted: #5a6470;
+      --subtle: #7c8590;
+      --line: rgba(24, 33, 43, 0.09);
+      --line-strong: rgba(24, 33, 43, 0.15);
+      --frost: #2d6488;
+      --frost-dark: #1d4662;
+      --blush: #8a3558;
+      --gold-soft: #f6ebd1;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--page-bg);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 460px at 50% -80px, rgba(116, 184, 222, 0.18), transparent 70%),
+        var(--page-bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Top Minimal Indie Nav */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0 12px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      box-shadow: 0 2px 8px rgba(24, 33, 43, 0.16);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff !important;
+      font-weight: 500;
+      font-size: 13px;
+      transition: transform 120ms var(--ease-out), background-color 150ms ease;
+    }
+
+    .nav-cta:hover { background: #263442; }
+    .nav-cta:active { transform: scale(0.97); }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 26px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--frost-dark);
+      box-shadow: 0 2px 10px rgba(24, 33, 43, 0.04);
+    }
+
+    .hero h1 {
+      margin: 18px auto 14px;
+      max-width: 720px;
+      font: 400 clamp(34px, 5vw, 56px) / 1.08 Georgia, "Palatino Linotype", serif;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 auto 26px;
+      max-width: 560px;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-main,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: transform 120ms var(--ease-out), box-shadow 180ms ease, background-color 150ms ease;
+    }
+
+    .btn-main {
+      background: var(--frost);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(45, 100, 136, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-main:hover {
+      background: var(--frost-dark);
+      box-shadow: 0 12px 30px rgba(45, 100, 136, 0.34);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-ghost:hover {
+      background: #fbfaf7;
+      border-color: rgba(24, 33, 43, 0.26);
+    }
+
+    .btn-main:active, .btn-ghost:active { transform: scale(0.97); }
+
+    .hero-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    /* Live Interactive macOS Browser Showcase (Vinyl-for-Mac style centerpiece!) */
+    .showcase-wrap {
+      margin: 26px auto 0;
+    }
+
+    .mac-window {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1d2834;
+      border: 1px solid rgba(24, 33, 43, 0.16);
+      box-shadow:
+        0 28px 80px rgba(20, 34, 48, 0.18),
+        0 6px 20px rgba(20, 34, 48, 0.08);
+    }
+
+    .mac-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 42px;
+      padding: 0 16px;
+      background: #ebe8e1;
+      border-bottom: 1px solid rgba(24, 33, 43, 0.09);
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+      flex: none;
+    }
+
+    .tl {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .tl-red { background: #ff5f57; }
+    .tl-yel { background: #febc2e; }
+    .tl-grn { background: #28c840; }
+
+    .address-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 340px;
+      height: 26px;
+      padding: 0 12px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(24, 33, 43, 0.08);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bar-hint {
+      font-size: 11.5px;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    .live-stage {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      background: #2d6488;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      transition: background-color 260ms var(--ease-out);
+    }
+
+    #demo-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .demo-greeting {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      padding: 24px;
+      text-align: center;
+      font: 400 clamp(24px, 2.8vw, 34px) / 1.2 Georgia, serif;
+      letter-spacing: -0.02em;
+      color: #e4eff8;
+      text-shadow: 0 2px 18px rgba(10, 26, 40, 0.52);
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .demo-greeting.is-hidden { opacity: 0; }
+
+    .demo-tip {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(10, 18, 28, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(240, 246, 252, 0.92);
+      font-size: 12px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Interactive Demo Bar below Browser Frame */
+    .demo-controls {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 18px rgba(24, 33, 43, 0.04);
+    }
+
+    .scene-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .scene-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--page-bg);
+      color: var(--muted);
+      font: 500 12px / 1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 110ms var(--ease-out);
+    }
+
+    .scene-pill:hover { color: var(--ink); border-color: rgba(24, 33, 43, 0.28); }
+    .scene-pill.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .scene-pill:active { transform: scale(0.96); }
+
+    .pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .word-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .word-box input {
+      width: 104px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--page-bg);
+      color: var(--ink);
+      font: 500 12.5px / 1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    .word-box input:focus {
+      outline: none;
+      border-color: var(--frost);
+      background: #ffffff;
+    }
+
+    /* Feature Bento Grid */
+    .section {
+      padding: 64px 0 12px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font: 400 clamp(24px, 3vw, 34px) / 1.15 Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0 auto;
+      max-width: 520px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 24px 26px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 20px rgba(24, 33, 43, 0.035);
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--frost-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    /* Support / Hot Cocoa Banner */
+    .support-card {
+      margin-top: 56px;
+      padding: 32px 30px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #254f6c 0%, #2d6488 58%, #3c789c 100%);
+      color: #f4f8fc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 18px 46px rgba(34, 72, 98, 0.22);
+    }
+
+    .support-copy h2 {
+      margin: 0 0 6px;
+      font: 400 25px / 1.2 Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .support-copy p {
+      margin: 0;
+      max-width: 520px;
+      font-size: 14.5px;
+      color: rgba(235, 244, 252, 0.86);
+    }
+
+    .btn-cocoa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #18212b;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 8px 22px rgba(10, 24, 38, 0.20);
+      transition: transform 120ms var(--ease-out), background-color 140ms ease;
+    }
+
+    .btn-cocoa:hover { background: var(--gold-soft); }
+    .btn-cocoa:active { transform: scale(0.97); }
+
+    /* Footer & Credits */
+    .footer {
+      margin-top: 56px;
+      padding: 28px 0 46px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(24, 33, 43, 0.22);
+    }
+
+    .footer a:hover { border-bottom-color: var(--ink); }
+
+    @media (max-width: 720px) {
+      .bento { grid-template-columns: 1fr; }
+      .live-stage { height: 420px; }
+      .bar-hint { display: none; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="#">
+        <img src="icons/icon128.png" alt="SweaterTabs icon" />
+        <span>SweaterTabs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#credits">Credits</a>
+        <a href="https://buymeacoffee.com/pebblepaw" target="_blank" rel="noopener noreferrer">Hot Cocoa ☕</a>
+        <a class="nav-cta" href="https://github.com/pebblepaw/sweatertabs" target="_blank" rel="noopener noreferrer">Get Extension</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Free for Chrome, Dia, Arc, Brave &amp; Edge</div>
+      <h1>Cozy interactive knit sweaters for every New Tab.</h1>
+      <p class="hero-sub">
+        Seven hand-crafted procedural ASCII winter scenes running smoothly at 60 fps. Click to knit glistening charms, hover pines for snowfall, or weave your own short word right into the wool.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-main" href="https://github.com/pebblepaw/sweatertabs" target="_blank" rel="noopener noreferrer">
+          Add to Chrome
+        </a>
+        <a class="btn-ghost" href="https://buymeacoffee.com/pebblepaw" target="_blank" rel="noopener noreferrer">
+          Buy me a hot cocoa ☕
+        </a>
+      </div>
+      <div class="hero-note">100% local HTML5 Canvas. Zero accounts, zero tracking, zero subscriptions.</div>
+
+      <!-- Live Interactive Browser Preview -->
+      <div class="showcase-wrap">
+        <div class="mac-window">
+          <div class="mac-titlebar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl-red"></span>
+              <span class="tl tl-yel"></span>
+              <span class="tl tl-grn"></span>
+            </div>
+            <div class="address-bar">New Tab · SweaterTabs</div>
+            <div class="bar-hint">Live interactive preview</div>
+          </div>
+
+          <div id="live-stage" class="live-stage">
+            <canvas id="demo-canvas" aria-label="Live SweaterTabs interactive demo"></canvas>
+            <div id="demo-greeting" class="demo-greeting is-hidden">Good evening, Juno.</div>
+            <div id="demo-tip" class="demo-tip">Click anywhere to knit a charm · Hover pines to shake snow!</div>
+          </div>
+        </div>
+
+        <div class="demo-controls">
+          <div id="scene-pills" class="scene-pills" role="tablist" aria-label="Try all 7 scenes"></div>
+          <label class="word-box">
+            <span>Knit word:</span>
+            <input id="demo-word" type="text" maxlength="8" value="la-mia" aria-label="Custom knitted word" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head">
+        <h2>Crafted stitch by stitch</h2>
+        <p>Built like a tactile winter object rather than a noisy dashboard.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card">
+          <span class="card-tag">Live Knitted Word</span>
+          <h3>Weave your own word into the wool</h3>
+          <p>
+            Type any short word (up to 7 characters) in Sweater Settings and watch it render live in italic Georgia wool stitches on Plush Christmas and Hearts &amp; Girly. Pines &amp; Santa and Jumbo Argyle smoothly switch to your full greeting or rotating messages.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Tactile Physics</span>
+          <h3>Click for charms, hover for snowfall</h3>
+          <p>
+            Every click knits one of five glistening charms (plush heart, pointy 5-point star, 2-tier pine, loop-hole ribbon bow, and crimson gift box) that slowly unravels stitch by stitch from outside in. Hover over the pine trees to gently shake loose falling snow.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">7 Curated Scenes</span>
+          <h3>Switch sweaters live from the bottom left</h3>
+          <p>
+            Flip between Plush Christmas, Hearts &amp; Girly, Pines &amp; Santa (Frost &amp; Nordic with alternating meteor showers and a waving Santa), and Jumbo Argyle (Nordic, Frost, and Blush) without ever opening a blocking settings popup.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Private &amp; Instant</span>
+          <h3>Zero trackers, zero latency</h3>
+          <p>
+            Every stitch is generated locally on Canvas 2D with zero external scripts or network calls. Only uses local browser storage to remember your chosen sweater and greeting preferences.
+          </p>
+        </article>
+      </div>
+
+      <div class="support-card">
+        <div class="support-copy">
+          <h2>Free forever, fueled by hot cocoa.</h2>
+          <p>
+            Made by Jing Wen as a cozy winter side project. If SweaterTabs makes opening new tabs feel a little warmer, you can leave a small tip on Buy Me a Coffee.
+          </p>
+        </div>
+        <a class="btn-cocoa" href="https://buymeacoffee.com/pebblepaw" target="_blank" rel="noopener noreferrer">
+          Buy me a hot cocoa ☕
+        </a>
+      </div>
+    </section>
+
+    <footer id="credits" class="footer">
+      <div>
+        <strong>SweaterTabs</strong> by <a href="https://github.com/pebblepaw" target="_blank" rel="noopener noreferrer">pebblepaw</a>
+      </div>
+      <div>
+        Inspired by <a href="https://basicappleguy.com/basicappleblog/ugly-christmas-sweater-2025-edition" target="_blank" rel="noopener noreferrer">Basic Apple Guy (Ugly Christmas Sweater 2025)</a> &amp; <a href="https://github.com/aliplfrh/koi-newtab" target="_blank" rel="noopener noreferrer">aliplfrh/koi-newtab</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="scenes/plush.js"></script>
+  <script src="scenes/santa-argyle.js"></script>
+  <script>
+    (() => {
+      const stage = document.getElementById('live-stage');
+      const canvas = document.getElementById('demo-canvas');
+      const ctx = canvas.getContext('2d');
+      const greetingEl = document.getElementById('demo-greeting');
+      const tipEl = document.getElementById('demo-tip');
+      const pillsEl = document.getElementById('scene-pills');
+      const wordInput = document.getElementById('demo-word');
+
+      const THEMES = [
+        { id: 'plush-xmas', label: 'Plush Christmas', engine: 'plush', mode: 'christmas', pal: 'frost', dot: '#74b8de', knitted: true, tip: 'Click anywhere to knit glistening charms · Type a custom word below!' },
+        { id: 'hearts-girly', label: 'Hearts & Girly', engine: 'plush', mode: 'girly', pal: 'pink', dot: '#e09ab8', knitted: true, tip: 'Full white-laced hearts with slow glistening sparkles · Click to knit charms!' },
+        { id: 'pines-frost', label: 'Pines & Santa · Frost', engine: 'santaArgyle', mode: 'santa-night', pal: 'frost', dot: '#5ae089', knitted: false, tip: 'Hover over the pines to shake loose snow · Drag across the sky for shooting stars!' },
+        { id: 'pines-nordic', label: 'Pines & Santa · Nordic', engine: 'santaArgyle', mode: 'santa-night', pal: 'nordic', dot: '#5ed6ff', knitted: false, tip: 'Meteor showers and smiling Santa take turns · Hover pines for snowfall!' },
+        { id: 'argyle-nordic', label: 'Argyle · Nordic', engine: 'santaArgyle', mode: 'jumbo-argyle', pal: 'nordic', dot: '#4782b5', knitted: false, tip: 'Two-tone 18×14 Nordic cashmere argyle · Click to knit charms!' },
+        { id: 'argyle-frost', label: 'Argyle · Frost', engine: 'santaArgyle', mode: 'jumbo-argyle', pal: 'frost', dot: '#80c2ea', knitted: false, tip: 'Frost Blue cashmere argyle · Click to knit charms!' },
+        { id: 'argyle-pink', label: 'Argyle · Blush', engine: 'santaArgyle', mode: 'jumbo-argyle', pal: 'pink', dot: '#e8a3c0', knitted: false, tip: 'Blush Pink cashmere argyle · Click to knit charms!' }
+      ];
+
+      const reg = window.SWEATERTABS_SCENES || window.WINTER_SCENES;
+      const engines = {
+        plush: reg.plush.create(canvas),
+        santaArgyle: reg.santaArgyle.create(canvas)
+      };
+
+      let active = THEMES[0];
+      let width = 960, height = 540, dpr = 1;
+
+      function currentEngine() { return engines[active.engine]; }
+
+      function applyTheme(t) {
+        active = t;
+        const eng = currentEngine();
+        if (t.engine === 'plush') {
+          eng.setMode(t.mode);
+          eng.setGreetingText((wordInput.value || '').trim() || 'la-mia');
+        } else {
+          eng.setPalette(t.pal);
+          eng.setMode(t.mode);
+          if (eng.setTreeSize) eng.setTreeSize('big');
+        }
+        const info = eng.getThemeInfo ? eng.getThemeInfo() : eng.getTheme();
+        stage.style.background = info.bg;
+        greetingEl.classList.toggle('is-hidden', t.knitted);
+        greetingEl.style.color = info.textColor;
+        greetingEl.style.textShadow = info.textShadow;
+        tipEl.textContent = t.tip;
+        renderPills();
+      }
+
+      function renderPills() {
+        pillsEl.innerHTML = '';
+        for (const t of THEMES) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.role = 'tab';
+          btn.className = 'scene-pill' + (t.id === active.id ? ' is-active' : '');
+          btn.innerHTML = `<span class="pill-dot" style="background:${t.dot}"></span><span>${t.label}</span>`;
+          btn.addEventListener('click', () => applyTheme(t));
+          pillsEl.append(btn);
+        }
+      }
+
+      wordInput.addEventListener('input', () => {
+        if (active.engine === 'plush') {
+          engines.plush.setGreetingText(wordInput.value.trim());
+        }
+      });
+
+      function resizeAll() {
+        const rect = stage.getBoundingClientRect();
+        width = Math.max(320, Math.round(rect.width));
+        height = Math.max(360, Math.round(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        engines.plush.resize(width, height, dpr);
+        engines.santaArgyle.resize(width, height, dpr);
+        applyTheme(active);
+      }
+
+      function coords(e) {
+        const r = canvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+      stage.addEventListener('pointermove', e => {
+        const { x, y } = coords(e);
+        currentEngine().pointerMove(x, y);
+      });
+      stage.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        const { x, y } = coords(e);
+        currentEngine().pointerDown(x, y);
+      });
+      window.addEventListener('pointerup', () => currentEngine().pointerUp());
+
+      let last = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+        last = now;
+        currentEngine().step(dt);
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        currentEngine().render(ctx);
+        ctx.restore();
+        requestAnimationFrame(loop);
+      }
+
+      new ResizeObserver(resizeAll).observe(stage);
+      resizeAll();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
