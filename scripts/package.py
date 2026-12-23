@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
 Package SweaterTabs for:
-1. Chrome Web Store upload ZIP (dist/sweatertabs-chrome-web-store.zip)
-2. Local unpacked Chrome & Dia installations
-3. Self-contained GitHub Pages mirror of scenes/ & icons/ inside docs/
+1. Chrome Web Store upload ZIP (dist/sweatertabs-chrome-web-store.zip) — pure chrome_url_overrides.newtab
+2. Local unpacked Chrome build (~/Library/Application Support/SweaterTabs for Chrome)
+3. Local unpacked Dia build (~/Library/Application Support/SweaterTabs for Dia) — includes background.js for Dia Cmd+T!
+4. Self-contained GitHub Pages mirror of scenes/ & icons/ inside docs/
 """
+import json
 import pathlib
 import shutil
 import zipfile
@@ -30,7 +32,7 @@ def main():
         if not (ROOT / rel).exists():
             raise FileNotFoundError(f"Missing required extension file: {rel}")
 
-    # 1. Sync scenes/ & icons/ into docs/ so GitHub Pages (/docs) is 100% self-contained
+    # 1. Sync scenes/ & icons/ into docs/
     for sub in ("scenes", "icons"):
         dst = DOCS / sub
         if dst.exists():
@@ -38,7 +40,7 @@ def main():
         shutil.copytree(ROOT / sub, dst)
     print("Synced scenes/ & icons/ into docs/")
 
-    # 2. Build clean Chrome Web Store ZIP (zero dev files, zero docs/, zero .DS_Store)
+    # 2. Build clean Chrome Web Store ZIP (no background.js / no tabs permission!)
     DIST.mkdir(parents=True, exist_ok=True)
     zip_path = DIST / "sweatertabs-chrome-web-store.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
@@ -48,14 +50,36 @@ def main():
 
     # 3. Deploy unpacked builds to permanent Chrome & Dia folders
     app_support = pathlib.Path.home() / "Library" / "Application Support"
-    for target_name in ("SweaterTabs for Chrome", "SweaterTabs for Dia"):
-        target = app_support / target_name
-        target.mkdir(parents=True, exist_ok=True)
-        for rel in EXTENSION_FILES:
-            out_file = target / rel
-            out_file.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(ROOT / rel, out_file)
-        print(f"Deployed unpacked extension to: {target}")
+    base_manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+
+    # Chrome build
+    chrome_dir = app_support / "SweaterTabs for Chrome"
+    chrome_dir.mkdir(parents=True, exist_ok=True)
+    for rel in EXTENSION_FILES:
+        out_file = chrome_dir / rel
+        out_file.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / rel, out_file)
+    bg_chrome = chrome_dir / "background.js"
+    if bg_chrome.exists():
+        bg_chrome.unlink()
+    print(f"Deployed Chrome build to: {chrome_dir}")
+
+    # Dia build (adds background.js + tabs permission so Cmd+T opens SweaterTabs!)
+    dia_dir = app_support / "SweaterTabs for Dia"
+    dia_dir.mkdir(parents=True, exist_ok=True)
+    for rel in EXTENSION_FILES:
+        if rel == "manifest.json":
+            continue
+        out_file = dia_dir / rel
+        out_file.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / rel, out_file)
+    shutil.copy2(ROOT / "background.js", dia_dir / "background.js")
+    dia_manifest = dict(base_manifest)
+    dia_manifest["name"] = "SweaterTabs for Dia"
+    dia_manifest["permissions"] = list(dict.fromkeys(list(base_manifest.get("permissions", [])) + ["tabs"]))
+    dia_manifest["background"] = {"service_worker": "background.js"}
+    (dia_dir / "manifest.json").write_text(json.dumps(dia_manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Deployed Dia build (with Cmd+T redirect) to: {dia_dir}")
 
 if __name__ == "__main__":
     main()

@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "SweaterTabs — Cozy Knit Home Page for Chrome",
+  "name": "SweaterTabs: Cozy Knit Home Page for Chrome",
   "short_name": "SweaterTabs",
   "version": "1.0.0",
-  "description": "Cozy interactive ASCII knit winter sweaters for your New Tab page. Click to knit glistening charms, hover pines for snowfall, or weave your own custom word.",
+  "description": "Cozy interactive ASCII knit winter sweaters for your New Tab. Click to knit charms, hover pines for snow, or weave your word.",
   "permissions": [
     "storage"
   ],

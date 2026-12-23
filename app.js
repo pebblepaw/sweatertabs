@@ -1,12 +1,14 @@
 /**
  * SweaterTabs — Cozy Knit Home Page for Chrome
- * Controls 7 curated winter knit scenes, live bottom-left theme switcher,
- * adaptive short knitted word vs full greetings, optional search bar, and storage.
+ * Controls 7 curated winter knit scenes at true cozy Studio zoom scale (61 plush rows),
+ * bouncy standalone translucent corner icons, and Snow-Dusted Cabin 2-pane Settings.
  */
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'sweatertabs_prefs_v1';
+  // Locks full-screen MacBook / desktop height to 61 plush rows (ending cleanly at top & bottom borders!)
+  var TARGET_LOGICAL_H = 676;
 
   var DEFAULT_MESSAGES = [
     'Good {tod}, {name}.',
@@ -26,71 +28,64 @@
   var THEMES = [
     {
       id: 'plush-xmas',
-      label: 'Plush Christmas',
       engine: 'plush',
       mode: 'christmas',
       palette: 'frost',
-      swatch: '#74b8de',
+      tint: 'frost',
       bg: '#2d6488',
       usesKnittedWord: true
     },
     {
       id: 'hearts-girly',
-      label: 'Hearts & Girly',
       engine: 'plush',
       mode: 'girly',
       palette: 'pink',
-      swatch: '#e09ab8',
+      tint: 'pink',
       bg: '#8a3558',
       usesKnittedWord: true
     },
     {
       id: 'pines-frost',
-      label: 'Pines & Santa · Frost',
       engine: 'santaArgyle',
       mode: 'santa-night',
       palette: 'frost',
-      swatch: '#5ae089',
+      tint: 'frost',
       bg: '#2d6488',
       usesKnittedWord: false
     },
     {
       id: 'pines-nordic',
-      label: 'Pines & Santa · Nordic',
       engine: 'santaArgyle',
       mode: 'santa-night',
       palette: 'nordic',
-      swatch: '#5ed6ff',
+      tint: 'nordic',
       bg: '#193957',
       usesKnittedWord: false
     },
     {
       id: 'argyle-nordic',
-      label: 'Jumbo Argyle · Nordic',
       engine: 'santaArgyle',
       mode: 'jumbo-argyle',
       palette: 'nordic',
-      swatch: '#4782b5',
+      tint: 'nordic',
       bg: '#193957',
       usesKnittedWord: false
     },
     {
       id: 'argyle-frost',
-      label: 'Jumbo Argyle · Frost',
       engine: 'santaArgyle',
       mode: 'jumbo-argyle',
       palette: 'frost',
-      swatch: '#80c2ea',
+      tint: 'frost',
       bg: '#2d6488',
       usesKnittedWord: false
     },
     {
       id: 'argyle-pink',
-      label: 'Jumbo Argyle · Blush',
       engine: 'santaArgyle',
       mode: 'jumbo-argyle',
       palette: 'pink',
-      swatch: '#e8a3c0',
+      tint: 'pink',
       bg: '#8a3558',
       usesKnittedWord: false
     }
@@ -102,39 +97,28 @@
     displayName: '',
     knitWord: 'hello.',
     greetingMode: 'messages', // 'messages' | 'time'
-    messages: DEFAULT_MESSAGES.slice(),
-    showSearch: false
+    messages: DEFAULT_MESSAGES.slice()
   };
 
   // DOM References
   var canvas = document.getElementById('sweater-canvas');
   var ctx = canvas.getContext('2d');
   var greetingEl = document.getElementById('greeting-text');
-  var searchForm = document.getElementById('search-form');
-  var searchInput = document.getElementById('search-input');
-
-  var themeDock = document.getElementById('theme-dock');
   var themeShuffleBtn = document.getElementById('theme-shuffle-btn');
-  var themeNextBtn = document.getElementById('theme-next-btn');
-  var activeSwatch = document.getElementById('active-swatch');
-  var activeThemeLabel = document.getElementById('active-theme-label');
-  var themeTray = document.getElementById('theme-tray');
-
-  var pauseBtn = document.getElementById('pause-btn');
   var settingsBtn = document.getElementById('settings-btn');
   var settingsDialog = document.getElementById('settings');
   var settingsForm = document.getElementById('settings-form');
 
+  var knitWordInput = document.getElementById('knit-word');
   var toggleGreetingBtn = document.getElementById('toggle-greeting');
   var greetingDrawer = document.getElementById('greeting-drawer');
   var displayNameInput = document.getElementById('display-name');
-  var knitWordInput = document.getElementById('knit-word');
+  var modeSeg = document.getElementById('mode-seg');
   var segBtns = Array.from(document.querySelectorAll('.seg-btn'));
   var messagesDrawer = document.getElementById('messages-drawer');
   var greetingLinesInput = document.getElementById('greeting-lines');
   var clearLinesBtn = document.getElementById('clear-lines-btn');
   var resetLinesBtn = document.getElementById('reset-lines-btn');
-  var toggleSearchBtn = document.getElementById('toggle-search');
   var cancelBtn = document.getElementById('cancel-btn');
 
   // Engines
@@ -144,14 +128,48 @@
     santaArgyle: registry.santaArgyle.create(canvas)
   };
 
-  // App State
+  // App & Responsive Zoom State
   var prefs = clonePrefs(DEFAULT_PREFS);
   var draft = clonePrefs(DEFAULT_PREFS);
-  var paused = false;
   var width = window.innerWidth;
   var height = window.innerHeight;
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var zoom = 1;
+  var logicalW = width;
+  var logicalH = TARGET_LOGICAL_H;
+  var scaleX = dpr;
+  var scaleY = dpr;
   var pickedLineIndex = Math.floor(Math.random() * 9999);
+  var activeBtnAnims = new WeakMap();
+
+  var reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  function prefersReducedMotion() {
+    return !!(reducedMotionQuery && reducedMotionQuery.matches);
+  }
+
+  // Gentle, pillowy swell on corner icon release (zero shaking/twisting, fully interruptible!)
+  function swellCornerButton(btn) {
+    if (!btn || typeof btn.animate !== 'function' || prefersReducedMotion()) return;
+    var prev = activeBtnAnims.get(btn);
+    if (prev) prev.cancel();
+    var anim = btn.animate(
+      [
+        { transform: 'scale(0.88)', offset: 0 },
+        { transform: 'scale(1.13)', offset: 0.42 },
+        { transform: 'scale(0.985)', offset: 0.74 },
+        { transform: 'scale(1)', offset: 1 }
+      ],
+      {
+        duration: 360,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+      }
+    );
+    activeBtnAnims.set(btn, anim);
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
 
   function clonePrefs(p) {
     return {
@@ -160,8 +178,7 @@
       displayName: String(p.displayName || ''),
       knitWord: String(p.knitWord || ''),
       greetingMode: p.greetingMode === 'time' ? 'time' : 'messages',
-      messages: Array.isArray(p.messages) ? p.messages.slice() : DEFAULT_MESSAGES.slice(),
-      showSearch: !!p.showSearch
+      messages: Array.isArray(p.messages) ? p.messages.slice() : DEFAULT_MESSAGES.slice()
     };
   }
 
@@ -180,7 +197,7 @@
     return engines[currentTheme().engine];
   }
 
-  // Storage helpers (works in Chrome Extension storage.local AND standalone web/GitHub Pages!)
+  // Storage helpers (works in Chrome/Dia extension AND standalone web preview)
   function loadPrefs(cb) {
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
       chrome.storage.local.get([STORAGE_KEY], function (res) {
@@ -217,11 +234,10 @@
     if (typeof saved.knitWord === 'string') out.knitWord = saved.knitWord;
     if (saved.greetingMode === 'time' || saved.greetingMode === 'messages') out.greetingMode = saved.greetingMode;
     if (Array.isArray(saved.messages)) out.messages = saved.messages.filter(function (s) { return typeof s === 'string'; });
-    if (typeof saved.showSearch === 'boolean') out.showSearch = saved.showSearch;
     return out;
   }
 
-  // Greeting Text Logic (Adaptive: short knitted word on Sweaters vs full cozy greeting on Pines & Argyle)
+  // Greeting Text Logic
   function getTimeOfDay() {
     var hr = new Date().getHours();
     if (hr < 5) return 'night';
@@ -246,15 +262,14 @@
     return line.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').trim();
   }
 
+  // Pane 1: Always-on Knitted Word for patterned sweaters
   function resolveKnittedWord() {
-    if (!prefs.showGreeting) return '';
     var explicit = (prefs.knitWord || '').trim();
-    if (explicit) return explicit.slice(0, 8);
-    var cleanName = (prefs.displayName || '').trim();
-    if (cleanName && cleanName.length <= 7) return cleanName;
+    if (explicit) return explicit.slice(0, 7);
     return 'hello.';
   }
 
+  // Pane 2: Optional / Blankable Greeting Line for open scenes
   function resolveOverlayGreeting() {
     if (!prefs.showGreeting) return '';
     var cleanName = (prefs.displayName || '').trim();
@@ -265,7 +280,7 @@
       .map(function (s) { return s.trim(); })
       .filter(Boolean);
     if (pool.length === 0) {
-      return formatGreetingLine('Good {tod}, {name}.', cleanName);
+      return '';
     }
     var picked = pool[pickedLineIndex % pool.length];
     return formatGreetingLine(picked, cleanName);
@@ -287,48 +302,16 @@
 
     var info = eng.getThemeInfo ? eng.getThemeInfo() : eng.getTheme();
     document.body.style.background = info.bg || theme.bg;
+    document.body.dataset.tint = theme.tint || 'frost';
     greetingEl.style.color = info.textColor || '#e4eff8';
     greetingEl.style.textShadow = info.textShadow || '';
 
-    if (theme.usesKnittedWord || !prefs.showGreeting) {
+    var line = theme.usesKnittedWord ? '' : resolveOverlayGreeting();
+    if (!line) {
       greetingEl.classList.add('is-hidden');
     } else {
-      greetingEl.textContent = resolveOverlayGreeting();
+      greetingEl.textContent = line;
       greetingEl.classList.remove('is-hidden');
-    }
-
-    searchForm.classList.toggle('is-hidden', !prefs.showSearch);
-    searchForm.classList.toggle('is-under-knit', theme.usesKnittedWord);
-
-    activeSwatch.style.background = theme.swatch;
-    activeThemeLabel.textContent = theme.label;
-    renderThemeTray();
-
-    if (paused) drawFrame();
-  }
-
-  // Bottom-Left Theme Switcher Tray
-  function renderThemeTray() {
-    themeTray.innerHTML = '';
-    for (var i = 0; i < THEMES.length; i++) {
-      (function (t) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.role = 'menuitem';
-        btn.className = 'tray-chip' + (t.id === prefs.themeId ? ' is-active' : '');
-        var dot = document.createElement('span');
-        dot.className = 'tray-dot';
-        dot.style.background = t.swatch;
-        var txt = document.createElement('span');
-        txt.textContent = t.label;
-        btn.append(dot, txt);
-        btn.addEventListener('click', function () {
-          prefs.themeId = t.id;
-          savePrefs(prefs);
-          applySceneAndUI();
-        });
-        themeTray.append(btn);
-      })(THEMES[i]);
     }
   }
 
@@ -343,50 +326,20 @@
     applySceneAndUI();
   }
 
-  themeShuffleBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    themeDock.classList.toggle('is-open');
-  });
-
-  themeNextBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
+  themeShuffleBtn.addEventListener('click', function () {
+    swellCornerButton(themeShuffleBtn);
     cycleTheme(1);
   });
 
-  document.addEventListener('click', function (e) {
-    if (!themeDock.contains(e.target)) {
-      themeDock.classList.remove('is-open');
-    }
-  });
-
-  // Search submission (works in Chrome, Dia, and standalone)
-  searchForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var q = (searchInput.value || '').trim();
-    if (!q) return;
-    var isUrl = /^(https?:\/\/|localhost[:/])/i.test(q) || (/^[^\s]+\.[a-z]{2,}(\/.*)?$/i.test(q) && q.indexOf(' ') === -1);
-    if (isUrl) {
-      window.location.href = /^https?:\/\//i.test(q) ? q : 'https://' + q;
-      return;
-    }
-    window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(q);
-  });
-
-  // Pause toggle
-  pauseBtn.addEventListener('click', function () {
-    paused = !paused;
-    pauseBtn.textContent = paused ? 'Resume' : 'Pause';
-    pauseBtn.setAttribute('aria-pressed', String(paused));
-    if (!paused) lastTime = performance.now();
-  });
-
-  // Settings Modal (Nested Bento Stones + backdrop drag-resize safe close!)
+  // 2-Pane Snow-Dusted Cabin Settings Modal (Interruptible + Drag-Resize Safe)
   function syncDraftUI() {
+    knitWordInput.value = draft.knitWord;
+
     toggleGreetingBtn.setAttribute('aria-checked', String(draft.showGreeting));
     greetingDrawer.classList.toggle('is-open', draft.showGreeting);
 
     displayNameInput.value = draft.displayName;
-    knitWordInput.value = draft.knitWord;
+    modeSeg.dataset.mode = draft.greetingMode;
 
     segBtns.forEach(function (btn) {
       var active = btn.dataset.mode === draft.greetingMode;
@@ -396,30 +349,37 @@
     messagesDrawer.classList.toggle('is-open', draft.greetingMode === 'messages');
 
     greetingLinesInput.value = draft.messages.join('\n');
-    toggleSearchBtn.setAttribute('aria-checked', String(draft.showSearch));
   }
 
+  var closeTimer = 0;
   function openSettings() {
-    themeDock.classList.remove('is-open');
+    clearTimeout(closeTimer);
     draft = clonePrefs(prefs);
     syncDraftUI();
-    settingsDialog.showModal();
+    if (!settingsDialog.open) {
+      settingsDialog.showModal();
+    }
     requestAnimationFrame(function () {
-      settingsDialog.classList.add('is-open');
+      requestAnimationFrame(function () {
+        settingsDialog.classList.add('is-open');
+      });
     });
   }
 
   function closeSettings() {
+    clearTimeout(closeTimer);
     settingsDialog.classList.remove('is-open');
-    setTimeout(function () {
+    closeTimer = setTimeout(function () {
       if (settingsDialog.open) settingsDialog.close();
-    }, 160);
+    }, 165);
   }
 
-  settingsBtn.addEventListener('click', openSettings);
+  settingsBtn.addEventListener('click', function () {
+    swellCornerButton(settingsBtn);
+    openSettings();
+  });
   cancelBtn.addEventListener('click', closeSettings);
 
-  // Prevent accidental close when drag-resizing the textarea out onto the backdrop
   var backdropPointerDown = false;
   settingsDialog.addEventListener('pointerdown', function (e) {
     backdropPointerDown = (e.target === settingsDialog);
@@ -439,21 +399,17 @@
     draft.showGreeting = !draft.showGreeting;
     syncDraftUI();
   });
-  toggleSearchBtn.addEventListener('click', function () {
-    draft.showSearch = !draft.showSearch;
-    syncDraftUI();
-  });
   segBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       draft.greetingMode = btn.dataset.mode;
       syncDraftUI();
     });
   });
-  displayNameInput.addEventListener('input', function () {
-    draft.displayName = displayNameInput.value;
-  });
   knitWordInput.addEventListener('input', function () {
     draft.knitWord = knitWordInput.value;
+  });
+  displayNameInput.addEventListener('input', function () {
+    draft.displayName = displayNameInput.value;
   });
   greetingLinesInput.addEventListener('input', function () {
     draft.messages = greetingLinesInput.value.split(/\r?\n/);
@@ -490,8 +446,9 @@
 
   settingsForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    var nextWord = knitWordInput.value.trim().slice(0, 7);
+    draft.knitWord = nextWord || 'hello.';
     draft.displayName = displayNameInput.value.trim();
-    draft.knitWord = knitWordInput.value.trim().slice(0, 8);
     draft.messages = greetingLinesInput.value
       .split(/\r?\n/)
       .map(function (s) { return s.trim(); })
@@ -499,13 +456,10 @@
     prefs = clonePrefs(draft);
     savePrefs(prefs);
     applySceneAndUI();
-    if (prefs.showSearch) {
-      setTimeout(function () { searchInput.focus(); }, 180);
-    }
     closeSettings();
   });
 
-  // Keyboard shortcuts when not focused in an input
+  // Keyboard shortcuts when Settings dialog is closed (zero button animation on keyboard trigger!)
   window.addEventListener('keydown', function (e) {
     if (settingsDialog.open) return;
     var tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -514,25 +468,33 @@
     else if (e.key === '[') cycleTheme(-1);
   });
 
-  // Canvas Interaction & Resize
+  // Responsive Cozy Zoom Canvas Scaling (crisp retina, zero duplicate borders!)
   function resizeAll() {
     width = Math.max(320, window.innerWidth);
     height = Math.max(320, window.innerHeight);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    zoom = clamp(height / TARGET_LOGICAL_H, 0.72, 2.40);
+    logicalW = width / zoom;
+    logicalH = height / zoom;
+
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    engines.plush.resize(width, height, dpr);
-    engines.santaArgyle.resize(width, height, dpr);
+    scaleX = canvas.width / logicalW;
+    scaleY = canvas.height / logicalH;
+
+    var renderDpr = Math.min(dpr * zoom, 3);
+    engines.plush.resize(logicalW, logicalH, renderDpr);
+    engines.santaArgyle.resize(logicalW, logicalH, renderDpr);
     applySceneAndUI();
   }
 
   canvas.addEventListener('pointermove', function (e) {
-    currentEngine().pointerMove(e.clientX, e.clientY);
+    currentEngine().pointerMove(e.clientX / zoom, e.clientY / zoom);
   });
   canvas.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
-    themeDock.classList.remove('is-open');
-    currentEngine().pointerDown(e.clientX, e.clientY);
+    currentEngine().pointerDown(e.clientX / zoom, e.clientY / zoom);
   });
   window.addEventListener('pointerup', function () {
     currentEngine().pointerUp();
@@ -540,7 +502,7 @@
 
   function drawFrame() {
     ctx.save();
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
     currentEngine().render(ctx);
     ctx.restore();
   }
@@ -549,35 +511,32 @@
   function loop(now) {
     var dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
-    if (!paused) {
-      currentEngine().step(dt);
-      drawFrame();
-    }
+    currentEngine().step(dt);
+    drawFrame();
     requestAnimationFrame(loop);
   }
 
-  // Test hook for automated Store Screenshot capture
+  // Test hook for automated UAT & Store Screenshot capture
   window.__SWEATERTABS = {
     setTheme: function (id, opts) {
       prefs.themeId = getThemeById(id).id;
       if (opts && opts.knitWord !== undefined) prefs.knitWord = opts.knitWord;
       if (opts && opts.displayName !== undefined) prefs.displayName = opts.displayName;
-      if (opts && opts.showSearch !== undefined) prefs.showSearch = opts.showSearch;
+      if (opts && opts.showGreeting !== undefined) prefs.showGreeting = opts.showGreeting;
       applySceneAndUI();
     },
-    openTray: function (open) { themeDock.classList.toggle('is-open', open !== false); },
     openSettings: openSettings,
     closeSettings: closeSettings,
     triggerSanta: function () { engines.santaArgyle.triggerSanta(); },
     triggerMeteors: function () { engines.santaArgyle.triggerMeteors(); },
     clickAt: function (nx, ny) {
-      var x = nx * width, y = ny * height;
+      var x = nx * logicalW, y = ny * logicalH;
       currentEngine().pointerMove(x, y);
       currentEngine().pointerDown(x, y);
       currentEngine().pointerUp();
     },
     hoverAt: function (nx, ny) {
-      currentEngine().pointerMove(nx * width, ny * height);
+      currentEngine().pointerMove(nx * logicalW, ny * logicalH);
     }
   };
 
@@ -586,9 +545,6 @@
   loadPrefs(function (loaded) {
     prefs = loaded;
     resizeAll();
-    if (prefs.showSearch) {
-      setTimeout(function () { searchInput.focus(); }, 60);
-    }
     requestAnimationFrame(loop);
   });
 })();

@@ -1,17 +1,59 @@
-/* SweaterTabs — Cozy Knit Home Page for Chrome */
+/* SweaterTabs — Cozy Knit Home Page for Chrome (Snow-Dusted Cabin UI + Emil Spring Motion) */
 
 :root {
-  --sheet-bg: rgba(28, 30, 34, 0.96);
-  --stone-bg: rgba(20, 22, 26, 0.78);
-  --well-bg: #121417;
-  --cream: #f4f1ea;
-  --ink: #ebe7df;
-  --muted: #a6aab2;
-  --subtle: #7f848d;
-  --gold: #e4cf9f;
-  --line: rgba(255, 255, 255, 0.085);
-  --line-strong: rgba(255, 255, 255, 0.15);
+  /* Snow-Dusted Cabin Palette — Adaptive Frost Blue Default */
+  --cabin-ink: #1a3a52;
+  --cabin-title: #618096;
+  --cabin-muted: #507087;
+  --cabin-subtle: #6e8da3;
+  --cabin-placeholder: #8ca6b8;
+  --cabin-accent: #2f74a6;
+  --cabin-accent-hover: #256290;
+  --cabin-accent-focus: rgba(47, 116, 166, 0.28);
+  --cabin-accent-shadow: rgba(47, 116, 166, 0.26);
+  --cabin-accent-shadow-hover: rgba(47, 116, 166, 0.34);
+  --cabin-bg: linear-gradient(180deg, rgba(247, 252, 255, 0.96) 0%, rgba(231, 244, 253, 0.93) 100%);
+  --cabin-pane: rgba(255, 255, 255, 0.76);
+  --cabin-well: rgba(233, 244, 253, 0.90);
+  --cabin-border: rgba(143, 190, 222, 0.44);
+  --cabin-border-hover: rgba(112, 166, 204, 0.65);
+  --cabin-ring: rgba(173, 214, 240, 0.38);
+  --cabin-switch-off: rgba(140, 178, 204, 0.36);
+
+  /* Motion Tokens (Emil Kowalski easing family + damped physics spring) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: linear(
+    0, 0.011 1.1%, 0.046 2.3%, 0.181 5%, 0.562 11.4%, 0.728 14.5%,
+    0.861 17.6%, 0.961 20.8%, 1.031 24.1%, 1.073 27.6%, 1.092 31.3%,
+    1.091 35.4%, 1.044 45.6%, 1.008 55.6%, 0.992 65.4%, 0.994 76.7%,
+    1.001 91.2%, 1
+  );
+  --ease-spring-snappy: linear(
+    0, 0.018 1.2%, 0.072 2.5%, 0.274 5.5%, 0.695 11.4%, 0.875 14.9%,
+    0.995 18.6%, 1.061 22.5%, 1.084 26.8%, 1.074 31.6%, 1.028 42.6%,
+    0.997 53.5%, 0.993 64.9%, 1.001 82.8%, 1
+  );
+}
+
+/* Adaptive Rose-Blush Snow-Dusted Cabin on Pink Sweaters */
+body[data-tint="pink"] {
+  --cabin-ink: #532037;
+  --cabin-title: #9a657e;
+  --cabin-muted: #824d66;
+  --cabin-subtle: #9c6d83;
+  --cabin-placeholder: #b48a9e;
+  --cabin-accent: #c2527e;
+  --cabin-accent-hover: #aa3f69;
+  --cabin-accent-focus: rgba(194, 82, 126, 0.26);
+  --cabin-accent-shadow: rgba(194, 82, 126, 0.26);
+  --cabin-accent-shadow-hover: rgba(194, 82, 126, 0.34);
+  --cabin-bg: linear-gradient(180deg, rgba(255, 249, 252, 0.96) 0%, rgba(251, 236, 243, 0.93) 100%);
+  --cabin-pane: rgba(255, 255, 255, 0.76);
+  --cabin-well: rgba(253, 239, 246, 0.92);
+  --cabin-border: rgba(222, 158, 186, 0.45);
+  --cabin-border-hover: rgba(204, 128, 162, 0.65);
+  --cabin-ring: rgba(235, 182, 206, 0.42);
+  --cabin-switch-off: rgba(212, 152, 178, 0.38);
 }
 
 *, *::before, *::after {
@@ -41,7 +83,7 @@ html, body {
   user-select: none;
 }
 
-/* Center Greeting & Optional Search Overlay */
+/* Center Overlay Greeting (Open Scenes) */
 .center-overlay {
   position: fixed;
   inset: 0;
@@ -55,13 +97,13 @@ html, body {
 }
 
 .greeting-text {
-  margin: 0 0 18px;
+  margin: 0;
   font: 400 clamp(26px, 2.8vw, 38px) / 1.2 Georgia, "Palatino Linotype", serif;
   letter-spacing: -0.02em;
   color: #e4eff8;
   text-align: center;
   max-width: min(680px, 88vw);
-  text-shadow: 0 2px 18px rgba(10, 26, 40, 0.52), 0 1px 3px rgba(10, 26, 40, 0.35);
+  text-shadow: 0 2px 18px rgba(10, 26, 40, 0.46), 0 1px 3px rgba(10, 26, 40, 0.28);
   opacity: 1;
   transform: translateY(0);
   transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out), color 240ms ease;
@@ -70,392 +112,304 @@ html, body {
 .greeting-text.is-hidden {
   opacity: 0;
   transform: translateY(-4px);
-  margin: 0;
   height: 0;
   overflow: hidden;
 }
 
-.search-form {
-  width: min(440px, 86vw);
-  pointer-events: auto;
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
-}
-
-.search-form.is-hidden {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(4px);
-  display: none;
-}
-
-.search-form.is-under-knit {
-  margin-top: min(176px, 24vh);
-}
-
-.search-input {
-  width: 100%;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(14, 24, 36, 0.56);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: #f6f9fc;
-  font: 400 14.5px / 1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  box-shadow: 0 10px 30px rgba(8, 18, 28, 0.24);
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-}
-
-.search-input::placeholder {
-  color: rgba(232, 242, 250, 0.65);
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(14, 24, 36, 0.74);
-  box-shadow: 0 12px 34px rgba(8, 18, 28, 0.34), 0 0 0 2px rgba(255, 255, 255, 0.14);
-}
-
-/* Whisper-Quiet Floating Corner Pills */
-.dock-pill {
+/* Standalone Translucent White Corner Icons (Bigger, Thicker Lines, Bouncy Spring!) */
+.corner-icon {
+  position: fixed;
+  bottom: 18px;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(12, 22, 34, 0.42);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: rgba(242, 247, 252, 0.86);
-  font: 500 12px / 1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  letter-spacing: 0.005em;
-  cursor: pointer;
-  opacity: 0.72;
-  transition:
-    opacity 180ms var(--ease-out),
-    background-color 180ms var(--ease-out),
-    border-color 180ms var(--ease-out),
-    transform 120ms var(--ease-out);
-}
-
-.dock-pill:hover,
-.dock-pill:focus-visible,
-.theme-dock.is-open .dock-pill {
-  opacity: 1;
-  background: rgba(12, 22, 34, 0.68);
-  border-color: rgba(255, 255, 255, 0.28);
-  outline: none;
-}
-
-.dock-pill:active {
-  transform: scale(0.96);
-}
-
-.dock-cycle-btn {
-  width: 32px;
-  padding: 0;
   justify-content: center;
-}
-
-/* Bottom-Left Live Theme Switcher */
-.theme-dock {
-  position: fixed;
-  left: 18px;
-  bottom: 18px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.dock-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
-  background: #74b8de;
-  flex: none;
-}
-
-.dock-chevron {
-  opacity: 0.75;
-  transition: transform 200ms var(--ease-out);
-}
-
-.theme-dock.is-open .dock-chevron {
-  transform: rotate(180deg);
-}
-
-.theme-tray {
-  position: absolute;
-  left: 0;
-  bottom: 40px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: min(520px, calc(100vw - 36px));
-  padding: 8px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(12, 20, 30, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 14px 36px rgba(6, 14, 24, 0.44);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(6px) scale(0.97);
-  transform-origin: bottom left;
-  transition:
-    opacity 160ms var(--ease-out),
-    transform 200ms var(--ease-out);
-}
-
-.theme-dock.is-open .theme-tray {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0) scale(1);
-}
-
-.tray-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 30px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(242, 247, 252, 0.86);
-  font: 500 12px / 1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.48);
   cursor: pointer;
-  white-space: nowrap;
+  filter: drop-shadow(0 1px 4px rgba(8, 18, 30, 0.26));
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease,
-    transform 110ms var(--ease-out);
+    color 180ms ease,
+    transform 340ms var(--ease-spring-snappy),
+    filter 180ms ease;
 }
 
-.tray-chip:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+.corner-left {
+  left: 18px;
 }
 
-.tray-chip.is-active {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: #ffffff;
-  color: #162433;
+.corner-right {
+  right: 18px;
 }
 
-.tray-chip:active {
-  transform: scale(0.96);
-}
-
-.tray-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+.corner-icon svg {
+  display: block;
   flex: none;
 }
 
-.tray-chip.is-active .tray-dot {
-  border-color: rgba(22, 36, 51, 0.25);
+.corner-icon .tune-knob-top,
+.corner-icon .tune-knob-bot {
+  transition: transform 280ms var(--ease-spring-snappy);
 }
 
-/* Bottom-Right Controls */
-.corner-controls {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+@media (hover: hover) and (pointer: fine) {
+  .corner-icon:hover {
+    color: rgba(255, 255, 255, 0.96);
+    transform: scale(1.10);
+    filter: drop-shadow(0 3px 8px rgba(8, 18, 30, 0.36));
+  }
+
+  .corner-right:hover .tune-knob-top {
+    transform: translateX(-2px);
+  }
+
+  .corner-right:hover .tune-knob-bot {
+    transform: translateX(2px);
+  }
 }
 
-/* Nested Bento Stones Settings Dialog */
+.corner-icon:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.80);
+  outline-offset: 2px;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.corner-icon:active {
+  transform: scale(0.88);
+  transition: transform 95ms var(--ease-out), color 120ms ease;
+}
+
+/* Snow-Dusted Cabin Dialog (Bouncy Entrance + Crisp Fast Exit) */
 dialog#settings {
   width: min(432px, 92vw);
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--sheet-bg);
-  color: var(--ink);
-  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  margin: auto;
+  border: none;
+  background: transparent;
   overflow: visible;
   opacity: 0;
-  transform: scale(0.96) translateY(5px);
+  transform: scale(0.91) translateY(14px);
   transition:
     opacity 150ms var(--ease-out),
-    transform 150ms var(--ease-out);
+    transform 155ms var(--ease-out);
 }
 
 dialog#settings.is-open {
   opacity: 1;
   transform: scale(1) translateY(0);
   transition:
-    opacity 240ms var(--ease-out),
-    transform 240ms var(--ease-out);
+    opacity 220ms var(--ease-out),
+    transform 460ms var(--ease-spring);
 }
 
 dialog#settings::backdrop {
-  background: rgba(10, 14, 20, 0.68);
+  background: rgba(8, 22, 36, 0.36);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   opacity: 0;
   transition: opacity 150ms var(--ease-out);
 }
 
 dialog#settings.is-open::backdrop {
   opacity: 1;
-  transition: opacity 220ms var(--ease-out);
+  transition: opacity 240ms var(--ease-out);
 }
 
+.cabin-shell {
+  position: relative;
+  border-radius: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  background: var(--cabin-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  color: var(--cabin-ink);
+  box-shadow:
+    0 26px 64px rgba(8, 26, 44, 0.38),
+    0 0 0 1px var(--cabin-ring),
+    inset 0 2px 0 #ffffff;
+}
+
+/* Fluffy Sculpted White Snowdrifts Resting Along Top Rim */
+.snow-cap-svg {
+  position: absolute;
+  top: -21px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: 36px;
+  pointer-events: none;
+  z-index: 4;
+  transform-origin: center bottom;
+  transform: translateY(-3px) scaleY(0.92);
+  filter: drop-shadow(0 4px 5px rgba(26, 66, 98, 0.16));
+  transition: transform 150ms var(--ease-out);
+}
+
+dialog#settings.is-open .snow-cap-svg {
+  transform: translateY(0) scaleY(1);
+  transition: transform 520ms var(--ease-spring) 35ms;
+}
+
+@keyframes snowTwinkle {
+  0%, 100% { opacity: 0.36; transform: scale(0.90); }
+  50% { opacity: 1; transform: scale(1.10); }
+}
+
+.snow-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: snowTwinkle 3.8s ease-in-out infinite;
+}
+
+.snow-star.s2 { animation-delay: -1.3s; animation-duration: 4.5s; }
+.snow-star.s3 { animation-delay: -2.6s; animation-duration: 4.1s; }
+
+/* Sheet Content */
 .sheet {
-  padding: 22px 22px 18px;
+  padding: 24px 20px 18px;
   font-size: 14px;
   text-align: left;
 }
 
 .sheet h2 {
-  margin: 0 0 14px;
-  font: 400 20px / 1.2 Georgia, serif;
-  letter-spacing: -0.01em;
-  color: #c5c0b6;
+  margin: 0 0 13px;
+  font: 400 20px / 1.15 Georgia, "Palatino Linotype", serif;
+  letter-spacing: -0.015em;
+  color: var(--cabin-title);
 }
 
 dialog#settings button:focus-visible {
-  outline: 1.5px solid var(--gold);
+  outline: 2px solid var(--cabin-accent);
   outline-offset: 2px;
 }
 
-dialog#settings .knit-input:focus,
-dialog#settings .knit-input:focus-visible,
+dialog#settings .cabin-input:focus,
+dialog#settings .cabin-input:focus-visible,
 dialog#settings textarea#greeting-lines:focus,
 dialog#settings textarea#greeting-lines:focus-visible {
   outline: none;
-  border-color: var(--gold);
-  box-shadow: inset 0 0 0 1px rgba(228, 207, 159, 0.34);
+  border-color: var(--cabin-accent);
+  box-shadow: inset 0 0 0 1px var(--cabin-accent-focus);
 }
 
-.stone-card {
-  background: var(--stone-bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px 14px;
-  transition: border-color 180ms ease;
+/* 2 Cozy Porcelain Panes */
+.pane-card {
+  background: var(--cabin-pane);
+  border: 1px solid var(--cabin-border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  box-shadow: 0 2px 10px rgba(24, 62, 92, 0.05), inset 0 1px 0 #ffffff;
 }
 
-.stone-card + .stone-card {
+.pane-card + .pane-card {
   margin-top: 10px;
 }
 
-.stone-row {
+.pane-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.stone-copy {
+.pane-copy {
   min-width: 0;
   flex: 1;
 }
 
-.stone-title {
-  font-size: 14px;
-  line-height: 1.3;
-  color: var(--ink);
+.pane-title {
+  font-size: 13.5px;
+  font-weight: 560;
+  line-height: 1.25;
+  color: var(--cabin-ink);
 }
 
-.stone-sub {
+.pane-sub {
   margin-top: 2px;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--cabin-muted);
 }
 
-/* Warm Gold Pill Switch */
-.knit-switch {
+/* Bouncy Frost Blue Switch */
+.cabin-switch {
   position: relative;
-  width: 36px;
-  height: 20px;
+  width: 40px;
+  height: 23px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--cabin-border);
   border-radius: 999px;
-  background: #2f333a;
+  background: var(--cabin-switch-off);
   flex: none;
   cursor: pointer;
   transition:
     background-color 180ms var(--ease-out),
     border-color 180ms var(--ease-out),
-    transform 120ms var(--ease-out);
+    transform 280ms var(--ease-spring-snappy);
 }
 
-.knit-switch::after {
+.cabin-switch::after {
   content: "";
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 14px;
-  height: 14px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
-  background: #bab7af;
-  transition:
-    transform 200ms var(--ease-out),
-    background-color 180ms var(--ease-out);
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(18, 48, 74, 0.24);
+  transition: transform 340ms var(--ease-spring-snappy);
 }
 
-.knit-switch[aria-checked="true"] {
-  background: var(--gold);
-  border-color: var(--gold);
+.cabin-switch[aria-checked="true"] {
+  background: var(--cabin-accent);
+  border-color: var(--cabin-accent);
 }
 
-.knit-switch[aria-checked="true"]::after {
-  transform: translateX(16px);
-  background: #17181c;
+.cabin-switch[aria-checked="true"]::after {
+  transform: translateX(17px);
 }
 
-.knit-switch:active {
-  transform: scale(0.95);
+.cabin-switch:active {
+  transform: scale(0.92);
+  transition: transform 90ms var(--ease-out);
 }
 
 /* Interruptible Smooth Drawers */
-.knit-drawer {
+.cabin-drawer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 250ms var(--ease-out);
+  transition: grid-template-rows 260ms var(--ease-out);
 }
 
-.knit-drawer.is-open {
+.cabin-drawer.is-open {
   grid-template-rows: 1fr;
 }
 
-.knit-drawer-inner {
+.cabin-drawer-inner {
   overflow: hidden;
   min-height: 0;
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity 120ms var(--ease-out), transform 150ms var(--ease-out);
+  transition: opacity 120ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
-.knit-drawer.is-open > .knit-drawer-inner {
+.cabin-drawer.is-open > .cabin-drawer-inner {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 210ms var(--ease-out) 30ms, transform 230ms var(--ease-out) 20ms;
+  transition: opacity 210ms var(--ease-out) 30ms, transform 240ms var(--ease-out) 20ms;
 }
 
-.drawer-body {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+.pane-body {
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px solid var(--cabin-border);
   display: grid;
-  gap: 10px;
+  gap: 9px;
 }
 
 .field-row {
@@ -465,91 +419,115 @@ dialog#settings textarea#greeting-lines:focus-visible {
 }
 
 .field-label {
-  width: 64px;
+  width: 48px;
   flex: none;
   font-size: 12.5px;
-  color: var(--muted);
+  color: var(--cabin-muted);
 }
 
-.knit-input {
+.cabin-input {
   width: 100%;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 8px;
-  border: 1px solid var(--line-strong);
-  background: var(--well-bg);
-  color: var(--cream);
+  height: 33px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--cabin-border);
+  background: var(--cabin-well);
+  color: var(--cabin-ink);
   font: 13px / 1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.knit-input::placeholder {
-  color: #6a6e76;
+.cabin-input::placeholder {
+  color: var(--cabin-placeholder);
 }
 
 .field-hint {
-  margin: -4px 0 2px;
-  font-size: 11.5px;
-  line-height: 1.4;
-  color: var(--subtle);
+  margin: -3px 0 0 58px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--cabin-subtle);
 }
 
 .field-hint code,
 .messages-head code {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color: var(--gold);
+  color: var(--cabin-accent);
+  font-weight: 600;
 }
 
-/* Segmented Control */
+/* Segmented Control with Bouncy Spring Thumb */
 .seg-control {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
   padding: 3px;
-  border-radius: 9px;
-  background: var(--well-bg);
-  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cabin-well);
+  border: 1px solid var(--cabin-border);
+}
+
+.seg-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid var(--cabin-border);
+  box-shadow: 0 1px 4px rgba(18, 52, 78, 0.08);
+  transition: transform 340ms var(--ease-spring-snappy);
+  pointer-events: none;
+}
+
+.seg-control[data-mode="time"] .seg-thumb {
+  transform: translateX(100%);
 }
 
 .seg-btn {
+  position: relative;
+  z-index: 1;
   height: 28px;
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
   background: transparent;
-  color: var(--muted);
+  color: var(--cabin-muted);
   font: 500 12.5px / 1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: color 160ms ease;
 }
 
 .seg-btn.is-active {
-  background: rgba(255, 255, 255, 0.10);
-  color: var(--cream);
+  color: var(--cabin-ink);
 }
 
-/* Messages Drawer */
+/* Messages Editor */
 .messages-wrap {
   display: grid;
   gap: 6px;
 }
 
 .messages-head {
-  font-size: 11.5px;
-  color: var(--subtle);
+  font-size: 11px;
+  color: var(--cabin-subtle);
 }
 
 textarea#greeting-lines {
   width: 100%;
-  min-height: 92px;
-  max-height: 210px;
-  padding: 9px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--line-strong);
-  background: var(--well-bg);
-  color: var(--cream);
+  min-height: 90px;
+  max-height: 196px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--cabin-border);
+  background: var(--cabin-well);
+  color: var(--cabin-ink);
   font: 12.5px / 1.48 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   resize: vertical;
   transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+textarea#greeting-lines::placeholder {
+  color: var(--cabin-placeholder);
 }
 
 .messages-actions {
@@ -562,63 +540,46 @@ textarea#greeting-lines {
   padding: 2px 0;
   border: none;
   background: transparent;
-  color: var(--muted);
+  color: var(--cabin-muted);
   font: 12px / 1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   cursor: pointer;
-  transition: color 140ms ease;
+  transition: color 140ms ease, transform 240ms var(--ease-spring-snappy);
 }
 
 .text-action:hover {
-  color: var(--cream);
+  color: var(--cabin-ink);
 }
 
-/* Warm Footer: Tip Jar + Credits */
-.sheet-meta {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+.text-action:active {
+  transform: scale(0.95);
+}
+
+/* Compact Borderless Footer (No Dividing Line!) */
+.sheet-footer {
+  margin-top: 13px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 11.5px;
+  gap: 12px;
 }
 
 .cocoa-link {
-  color: var(--gold);
+  color: var(--cabin-accent);
   text-decoration: none;
-  font-weight: 500;
-  transition: opacity 140ms ease;
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: color 140ms ease, opacity 140ms ease;
 }
 
 .cocoa-link:hover {
-  opacity: 0.85;
+  color: var(--cabin-accent-hover);
   text-decoration: underline;
 }
 
-.credits-links {
-  color: var(--subtle);
+.sheet-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
-}
-
-.credits-links a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.credits-links a:hover {
-  color: var(--cream);
-  text-decoration: underline;
-}
-
-/* Dialog Footer Buttons */
-.sheet-actions {
-  margin-top: 16px;
-  display: flex;
-  justify-content: flex-end;
   gap: 8px;
 }
 
@@ -629,30 +590,75 @@ textarea#greeting-lines {
   border-radius: 999px;
   font: 500 13px / 1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   cursor: pointer;
-  transition: background-color 150ms ease, transform 110ms var(--ease-out);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 300ms var(--ease-spring-snappy),
+    box-shadow 180ms ease;
 }
 
 .btn-secondary {
-  border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ink);
+  border: 1px solid var(--cabin-border);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--cabin-ink);
 }
 
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.11);
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background: #ffffff;
+    border-color: var(--cabin-border-hover);
+  }
+
+  .btn-primary:hover {
+    background: var(--cabin-accent-hover);
+    box-shadow: 0 6px 18px var(--cabin-accent-shadow-hover);
+  }
 }
 
 .btn-primary {
   border: none;
-  background: var(--cream);
-  color: #17181c;
-}
-
-.btn-primary:hover {
-  background: #ffffff;
+  background: var(--cabin-accent);
+  color: #ffffff;
+  box-shadow: 0 4px 14px var(--cabin-accent-shadow);
 }
 
 .btn-secondary:active,
 .btn-primary:active {
-  transform: scale(0.97);
+  transform: scale(0.93);
+  transition: transform 90ms var(--ease-out);
+}
+
+/* Reduced Motion: Gentler Fade-Only Transitions, Zero Bounce/Travel */
+@media (prefers-reduced-motion: reduce) {
+  dialog#settings,
+  dialog#settings.is-open {
+    transform: none;
+    transition: opacity 180ms ease;
+  }
+
+  .snow-cap-svg,
+  dialog#settings.is-open .snow-cap-svg {
+    transform: none;
+    transition: none;
+  }
+
+  .snow-star {
+    animation: none;
+    opacity: 0.85;
+  }
+
+  .corner-icon,
+  .corner-icon:hover,
+  .corner-icon:active,
+  .btn-secondary:active,
+  .btn-primary:active,
+  .cabin-switch:active {
+    transform: none;
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+
+  .cabin-switch::after,
+  .seg-thumb {
+    transition: transform 160ms ease;
+  }
 }

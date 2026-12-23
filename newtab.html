@@ -10,188 +10,209 @@
 <body>
   <canvas id="sweater-canvas" aria-label="Interactive ASCII knit sweater"></canvas>
 
-  <!-- Center Overlay (Greeting for open-canvas scenes + optional Search Bar) -->
+  <!-- Center Overlay (Optional Greeting Line for Open Scenes) -->
   <main id="center-overlay" class="center-overlay">
-    <h1 id="greeting-text" class="greeting-text is-hidden">Good evening.</h1>
-    <form id="search-form" class="search-form is-hidden" autocomplete="off">
-      <input
-        id="search-input"
-        class="search-input"
-        type="search"
-        placeholder="Search Google or type a URL"
-        aria-label="Search Google or type a URL"
-      />
-    </form>
+    <h1 id="greeting-text" class="greeting-text is-hidden"></h1>
   </main>
 
-  <!-- Bottom-Left Live Theme Switcher (never blocks the sweater!) -->
-  <nav id="theme-dock" class="theme-dock" aria-label="Sweater theme switcher">
-    <button
-      id="theme-shuffle-btn"
-      type="button"
-      class="dock-pill dock-icon-btn"
-      title="Next sweater (or press ])"
-      aria-label="Switch to next sweater"
-    >
-      <span class="dock-swatch" id="active-swatch" aria-hidden="true"></span>
-      <span id="active-theme-label" class="dock-label">Plush Christmas</span>
-      <svg class="dock-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4.5 9.5L8 6l3.5 3.5" />
-      </svg>
-    </button>
+  <!-- Bottom-Left Standalone Thick Curved Shuffle Icon (Apple/SF-style, Filled Arrowheads) -->
+  <button
+    id="theme-shuffle-btn"
+    type="button"
+    class="corner-icon corner-left"
+    title="Switch sweater (or press ])"
+    aria-label="Switch sweater"
+  >
+    <svg class="icon-shuffle" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <!-- Top-left curving down to bottom-right (with crisp gap at crossing) -->
+      <path d="M3 7h2.4c1.6 0 2.9.8 3.9 2.2l.4.6" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" />
+      <path d="M13.5 14.4l.4.5c1 1.3 2.3 2.1 3.9 2.1H19" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" />
+      <!-- Bottom-left curving smoothly over to top-right -->
+      <path d="M3 17h2.4c1.7 0 3.1-.9 4.2-2.5l3.2-5C13.9 7.9 15.3 7 17 7h2" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" />
+      <!-- Chunky rounded filled arrowheads -->
+      <path d="M17.4 3.7a.7.7 0 0 1 1.1-.55l4 3.25a.75.75 0 0 1 0 1.2l-4 3.25a.7.7 0 0 1-1.1-.55z" fill="currentColor" stroke="none" />
+      <path d="M17.4 13.7a.7.7 0 0 1 1.1-.55l4 3.25a.75.75 0 0 1 0 1.2l-4 3.25a.7.7 0 0 1-1.1-.55z" fill="currentColor" stroke="none" />
+    </svg>
+  </button>
 
-    <button
-      id="theme-next-btn"
-      type="button"
-      class="dock-pill dock-cycle-btn"
-      title="Cycle to next sweater"
-      aria-label="Next sweater"
-    >
-      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M2.5 5.5h3.2c1.2 0 2 .6 2.8 2.5s1.6 2.5 2.8 2.5h2.2" />
-        <path d="M11.6 8.6L13.5 10.5l-1.9 1.9" />
-        <path d="M2.5 10.5h3.2c.8 0 1.4-.3 1.9-1" />
-        <path d="M9.4 6.5c.5-.7 1.1-1 1.9-1h2.2" />
-        <path d="M11.6 3.6L13.5 5.5l-1.9 1.9" />
-      </svg>
-    </button>
+  <!-- Bottom-Right Standalone Thick Settings Icon (Matching Chunky Weight) -->
+  <button
+    id="settings-btn"
+    type="button"
+    class="corner-icon corner-right"
+    title="Sweater settings"
+    aria-label="Sweater settings"
+    aria-haspopup="dialog"
+  >
+    <svg class="icon-tune" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3.5 7h8.5m5.5 0h3M3.5 17h3m5.5 0h8.5" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" />
+      <circle class="tune-knob-top" cx="14.75" cy="7" r="2.75" fill="currentColor" stroke="none" />
+      <circle class="tune-knob-bot" cx="9.25" cy="17" r="2.75" fill="currentColor" stroke="none" />
+    </svg>
+  </button>
 
-    <div id="theme-tray" class="theme-tray" role="menu" aria-label="Choose a knit sweater"></div>
-  </nav>
-
-  <!-- Bottom-Right Quiet Utility Controls -->
-  <div class="corner-controls">
-    <button id="pause-btn" type="button" class="dock-pill" aria-pressed="false">Pause</button>
-    <button id="settings-btn" type="button" class="dock-pill" aria-haspopup="dialog">Settings</button>
-  </div>
-
-  <!-- Nested Bento Stones Settings Modal -->
+  <!-- Snow-Dusted Cabin Settings Dialog (2-Pane Layout, Blue Highlights, Zero Chips) -->
   <dialog id="settings" aria-labelledby="settings-title">
-    <form class="sheet" id="settings-form" method="dialog">
-      <h2 id="settings-title">Sweater settings</h2>
+    <div class="cabin-shell">
+      <!-- Pillowy Sculpted White Snowdrifts & Twinkling Frost Stars -->
+      <svg class="snow-cap-svg" viewBox="0 0 444 38" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="72%" stop-color="#f3faff" />
+            <stop offset="100%" stop-color="#dff0fb" />
+          </linearGradient>
+        </defs>
+        <path
+          fill="url(#snowGrad)"
+          d="M 8,24
+             C 6,12 18,6 34,9
+             C 46,2 66,4 78,12
+             C 94,5 118,7 132,14
+             C 150,8 172,11 188,16
+             C 208,6 238,5 256,14
+             C 272,8 294,10 310,16
+             C 326,6 352,4 370,12
+             C 386,5 408,6 420,13
+             C 432,12 439,18 437,27
+             C 435,34 426,31 420,24
+             C 412,30 398,27 390,22
+             C 376,30 356,28 344,21
+             C 328,28 308,24 294,21
+             C 274,27 254,28 238,20
+             C 218,28 198,25 184,21
+             C 162,27 142,27 126,20
+             C 108,28 84,29 70,21
+             C 56,31 36,30 24,23
+             C 18,31 10,33 8,24 Z"
+        />
+        <ellipse cx="52" cy="11" rx="14" ry="3.2" fill="#ffffff" opacity="0.92" />
+        <ellipse cx="228" cy="11" rx="18" ry="3.2" fill="#ffffff" opacity="0.92" />
+        <ellipse cx="352" cy="11" rx="15" ry="3.0" fill="#ffffff" opacity="0.92" />
+        <g class="snow-star s1" fill="#ffffff">
+          <path d="M 96,3 L 97.2,6.2 L 100.5,7.4 L 97.2,8.6 L 96,11.8 L 94.8,8.6 L 91.5,7.4 L 94.8,6.2 Z" />
+        </g>
+        <g class="snow-star s2" fill="#ffffff">
+          <path d="M 284,2 L 285,4.6 L 287.6,5.6 L 285,6.6 L 284,9.2 L 283,6.6 L 280.4,5.6 L 283,4.6 Z" />
+        </g>
+        <g class="snow-star s3" fill="#ffffff">
+          <path d="M 396,2.5 L 397,5 L 399.5,6 L 397,7 L 396,9.5 L 395,7 L 392.5,6 L 395,5 Z" />
+        </g>
+      </svg>
 
-      <!-- Stone Card 1: Greeting + Nested Drawer -->
-      <div class="stone-card" id="greeting-card">
-        <div class="stone-row">
-          <div class="stone-copy">
-            <div class="stone-title">Show greeting</div>
-            <div class="stone-sub" id="greeting-summary">Knitted word on sweaters, cozy messages on sky &amp; argyle</div>
+      <form class="sheet" id="settings-form" method="dialog">
+        <h2 id="settings-title">Sweater settings</h2>
+
+        <!-- Pane 1: Knitted Word (Always active on patterned sweaters) -->
+        <section class="pane-card" aria-labelledby="pane-knit-title">
+          <div class="pane-head">
+            <div class="pane-copy">
+              <div id="pane-knit-title" class="pane-title">Knitted word</div>
+              <div class="pane-sub">Woven directly into patterned sweaters</div>
+            </div>
           </div>
-          <button
-            type="button"
-            role="switch"
-            id="toggle-greeting"
-            class="knit-switch"
-            aria-checked="true"
-            aria-label="Show greeting"
-          ></button>
-        </div>
 
-        <div class="knit-drawer is-open" id="greeting-drawer">
-          <div class="knit-drawer-inner">
-            <div class="drawer-body">
-              <div class="field-row">
-                <label class="field-label" for="display-name">Name</label>
-                <input
-                  id="display-name"
-                  class="knit-input"
-                  type="text"
-                  maxlength="28"
-                  placeholder="Optional (e.g. Juno)"
-                  autocomplete="off"
-                />
-              </div>
+          <div class="pane-body">
+            <div class="field-row">
+              <label class="field-label" for="knit-word">Word</label>
+              <input
+                id="knit-word"
+                class="cabin-input"
+                type="text"
+                maxlength="7"
+                placeholder="hello."
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+            <div class="field-hint">Up to 7 letters (e.g. <code>la-mia</code>, <code>cozy</code>, <code>hello.</code>)</div>
+          </div>
+        </section>
 
-              <div class="field-row">
-                <label class="field-label" for="knit-word">Knit word</label>
-                <input
-                  id="knit-word"
-                  class="knit-input"
-                  type="text"
-                  maxlength="8"
-                  placeholder="Up to 7 chars (e.g. la-mia)"
-                  autocomplete="off"
-                />
-              </div>
-              <div class="field-hint">
-                Woven directly into Plush Christmas &amp; Hearts scenes. Defaults to your name if short, or <code>hello.</code>
-              </div>
+        <!-- Pane 2: Greeting Line (Optional / blankable on open scenes) -->
+        <section class="pane-card" id="sentences-pane" aria-labelledby="pane-sentences-title">
+          <div class="pane-head">
+            <div class="pane-copy">
+              <div id="pane-sentences-title" class="pane-title">Greeting line</div>
+              <div class="pane-sub">Optional message over open scenes</div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              id="toggle-greeting"
+              class="cabin-switch"
+              aria-checked="true"
+              aria-label="Show greeting line"
+            ></button>
+          </div>
 
-              <div class="seg-control" role="radiogroup" aria-label="Greeting mode for Pines and Argyle">
-                <button type="button" role="radio" class="seg-btn is-active" data-mode="messages" aria-checked="true">
-                  Messages
-                </button>
-                <button type="button" role="radio" class="seg-btn" data-mode="time" aria-checked="false">
-                  Time of day
-                </button>
-              </div>
+          <div class="cabin-drawer is-open" id="greeting-drawer">
+            <div class="cabin-drawer-inner">
+              <div class="pane-body">
+                <div class="field-row">
+                  <label class="field-label" for="display-name">Name</label>
+                  <input
+                    id="display-name"
+                    class="cabin-input"
+                    type="text"
+                    maxlength="28"
+                    placeholder="Optional (e.g. Juno)"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
 
-              <div class="knit-drawer is-open" id="messages-drawer">
-                <div class="knit-drawer-inner">
-                  <div class="messages-wrap">
-                    <div class="messages-head">
-                      <span>One per line. Use <code>{name}</code> for your name.</span>
-                    </div>
-                    <textarea
-                      id="greeting-lines"
-                      rows="5"
-                      spellcheck="false"
-                      placeholder="Good evening, {name}."
-                    ></textarea>
-                    <div class="messages-actions">
-                      <button type="button" id="clear-lines-btn" class="text-action">Clear all</button>
-                      <button type="button" id="reset-lines-btn" class="text-action">Reset defaults</button>
+                <div class="seg-control" id="mode-seg" data-mode="messages" role="radiogroup" aria-label="Greeting style">
+                  <div class="seg-thumb" aria-hidden="true"></div>
+                  <button type="button" role="radio" class="seg-btn is-active" data-mode="messages" aria-checked="true">
+                    Messages
+                  </button>
+                  <button type="button" role="radio" class="seg-btn" data-mode="time" aria-checked="false">
+                    Time of day
+                  </button>
+                </div>
+
+                <div class="cabin-drawer is-open" id="messages-drawer">
+                  <div class="cabin-drawer-inner">
+                    <div class="messages-wrap">
+                      <div class="messages-head">
+                        <span>One per line. Use <code>{name}</code> for your name, or leave blank to hide.</span>
+                      </div>
+                      <textarea
+                        id="greeting-lines"
+                        rows="5"
+                        spellcheck="false"
+                        placeholder="Good evening, {name}."
+                      ></textarea>
+                      <div class="messages-actions">
+                        <button type="button" id="clear-lines-btn" class="text-action">Clear all</button>
+                        <button type="button" id="reset-lines-btn" class="text-action">Reset defaults</button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <!-- Stone Card 2: Search Bar -->
-      <div class="stone-card" id="search-card">
-        <div class="stone-row">
-          <div class="stone-copy">
-            <div class="stone-title">Show search bar</div>
-            <div class="stone-sub">Centered Google search pill with instant focus</div>
+        <!-- Compact Borderless Footer -->
+        <div class="sheet-footer">
+          <a
+            class="cocoa-link"
+            href="https://buymeacoffee.com/pebblepaw"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buy me a hot cocoa ☕
+          </a>
+          <div class="sheet-actions">
+            <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
+            <button type="submit" id="save-btn" class="btn-primary">Save</button>
           </div>
-          <button
-            type="button"
-            role="switch"
-            id="toggle-search"
-            class="knit-switch"
-            aria-checked="false"
-            aria-label="Show search bar"
-          ></button>
         </div>
-      </div>
-
-      <!-- Warm Footer: Tip Jar & Credits -->
-      <div class="sheet-meta">
-        <a
-          class="cocoa-link"
-          href="https://buymeacoffee.com/pebblepaw"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Buy me a hot cocoa ☕
-        </a>
-        <div class="credits-links">
-          <span>Inspired by</span>
-          <a href="https://basicappleguy.com/basicappleblog/ugly-christmas-sweater-2025-edition" target="_blank" rel="noopener noreferrer">Basic Apple Guy</a>
-          <span>&amp;</span>
-          <a href="https://github.com/aliplfrh/koi-newtab" target="_blank" rel="noopener noreferrer">koi-newtab</a>
-        </div>
-      </div>
-
-      <!-- Dialog Actions -->
-      <div class="sheet-actions">
-        <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
-        <button type="submit" id="save-btn" class="btn-primary">Save</button>
-      </div>
-    </form>
+      </form>
+    </div>
   </dialog>
 
   <script src="scenes/plush.js"></script>
