@@ -38,7 +38,8 @@ Switch live anytime using the quiet bottom-left shuffle icon (or press `[` and `
 ## Install
 
 ### Chrome Web Store (Recommended)
-Works with one click on **Chrome, Arc, Brave, Edge, and Opera**. *(Store link will be added as soon as Chrome Web Store review completes.)*
+Works with one click on **Chrome, Arc, Brave, Edge, and Opera**:
+[Install SweaterTabs on the Chrome Web Store](https://chromewebstore.google.com/detail/mfpeenjadhoignfpgpedheabpmfdnmad) *(currently in Google review)*
 
 ### Load Unpacked (Chrome & Dia)
 1. Clone this repository:
