@@ -19,8 +19,8 @@ SweaterTabs renders 7 handcrafted winter sweater scenes live at 60 fps right in 
 7 CURATED WINTER SCENES
 Switch live anytime from the quiet bottom-left shuffle icon (or press [ and ]):
 - Plush Christmas (Frost Blue): All-8 rim-lit snowflakes, cherries, pines, smiling snowman with blinking eyes, bell, wreath, and your own custom word woven right into the wool.
-- Hearts & Girly (Blush Pink): Full white-laced hearts with slow glistening sparkles, soft pink chevron dividers, blush stocking, emerald mini pines, crescent moon, and custom knitted word.
-- Pines & Santa (Frost Blue & Nordic Blue): Mixed-height pines that gently sway and drop powdery snow when hovered, a winking snowman, alternating meteor showers, and a smiling waving Santa with galloping reindeer.
+- Lush Christmas (Blush Pink): Full white-laced hearts with slow glistening sparkles, soft pink chevron dividers, blush stocking, emerald mini pines, crescent moon, and custom knitted word.
+- Santa Sky (Frost Blue & Nordic Blue): Mixed-height pines that gently sway and drop powdery snow when hovered, a winking snowman, alternating meteor showers, and a smiling waving Santa with galloping reindeer.
 - Jumbo Argyle (Nordic Blue, Frost Blue, and Blush Pink): Plush 18x14 two-tone woven cashmere diamonds.
 
 INTERACTIVE KNIT PHYSICS

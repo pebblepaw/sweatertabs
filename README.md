@@ -13,16 +13,16 @@ Every new tab opens onto a handcrafted procedural ASCII knit sweater rendered li
 Switch live anytime using the quiet bottom-left shuffle icon (or press `[` and `]`):
 
 1. **Plush Christmas (Frost Blue):** All-8 rim-lit snowflakes, cherries, zig-zag pines, smiling snowman with blinking eyes, bell, wreath, and your own live knitted word.
-2. **Hearts & Girly (Blush Pink):** Full white-laced big hearts with slow glistening sparkles, all-pink soft chevron dividers, blush stocking, emerald mini pines, crescent moon, cocoa mug, and live knitted word.
-3. **Pines & Santa (Frost Blue):** Mixed-height Plush Christmas pines that gently sway and drop snow when hovered, winking snowman, meteor showers, and a smiling waving Santa with galloping reindeer.
-4. **Pines & Santa (Nordic Blue):** Deep Scandinavian twilight edition of Pines & Santa.
+2. **Lush Christmas (Blush Pink):** Full white-laced big hearts with slow glistening sparkles, all-pink soft chevron dividers, blush stocking, emerald mini pines, crescent moon, cocoa mug, and live knitted word.
+3. **Santa Sky (Frost Blue):** Mixed-height winter pines that gently sway and drop snow when hovered, winking snowman, meteor showers, and a smiling waving Santa with galloping reindeer.
+4. **Santa Sky (Nordic Blue):** Deep Scandinavian twilight edition of Santa Sky.
 5. **Jumbo Argyle (Nordic Blue):** Classic 18x14 two-tone woven cashmere diamonds.
 6. **Jumbo Argyle (Frost Blue):** Bright winter frost argyle weave.
 7. **Jumbo Argyle (Blush Pink):** Warm berry-blush cashmere argyle.
 
-| Hearts & Girly | Pines & Santa | Snow-Dusted Settings |
+| Lush Christmas | Santa Sky | Snow-Dusted Settings |
 | :---: | :---: | :---: |
-| ![Hearts & Girly](store-assets/screenshot-2-hearts-girly.png) | ![Pines & Santa](store-assets/screenshot-3-pines-santa.png) | ![Snow-Dusted Settings](store-assets/screenshot-5-settings-cabin.png) |
+| ![Lush Christmas](store-assets/screenshot-2-hearts-girly.png) | ![Santa Sky](store-assets/screenshot-3-pines-santa.png) | ![Snow-Dusted Settings](store-assets/screenshot-5-settings-cabin.png) |
 
 ---
 
@@ -30,7 +30,7 @@ Switch live anytime using the quiet bottom-left shuffle icon (or press `[` and `
 
 - **Live Knitted Text:** Type any short word (up to 7 characters) in Settings and watch it knit directly into patterned sweaters in italic Georgia wool stitches. Open scenes display your optional greeting line (or stay completely blank if you prefer).
 - **Tactile Knit Interactions:** Click anywhere to knit one of 5 glistening charms (plush heart, pointy 5-point star, 2-tier pine, loop-hole ribbon bow, and crimson gift box) with soft outward ripples and outside-in stitch unknitting.
-- **Hover Snowfall:** Move your cursor across the pine trees in Pines & Santa to gently sway the branches and shake loose powdery snow.
+- **Hover Snowfall:** Move your cursor across the pine trees in Santa Sky to gently sway the branches and shake loose powdery snow.
 - **100% Local & Private:** Zero accounts, zero analytics, zero trackers, and zero outbound network requests. Only uses Chrome's `storage` permission to remember your chosen sweater and settings.
 
 ---
